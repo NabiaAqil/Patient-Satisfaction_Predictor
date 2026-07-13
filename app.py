@@ -92,6 +92,6 @@ if st.button("Predict Satisfaction"):
     prediction_proba = model.predict_proba(input_scaled)[0][1]
     
     if prediction == 1:
-        st.success(f"🥳 **Patient Satisfied Hoga!** (Satisfaction Probability: {prediction_proba*100:.2f}%)")
+        st.success(f" **Patient Satisfied !** (Satisfaction Probability: {prediction_proba*100:.2f}%)")
     else:
-        st.error(f"😞 **Patient Unsatisfied Hoga!** (Satisfaction Probability: {prediction_proba*100:.2f}%)")
+        st.error(f" **Patient Unsatisfied !** (Satisfaction Probability: {prediction_proba*100:.2f}%)")
