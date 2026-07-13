@@ -26,8 +26,8 @@ model_columns = artifacts['model_columns']
 
 st.set_page_config(page_title="Healthcare Insights", layout="centered")
 st.title("🏥 Pakistan Healthcare Insights")
-st.subheader("Interactive Patient Satisfaction Model (Accuracy: 83%)")
-st.write("Apne mutaliqa Province aur Hospital ke options select karke prediction check karein.")
+st.subheader("Interactive Patient Satisfaction Model ")
+st.write("Select your respective Province and Hospital options to check the prediction.")
 
 st.markdown("---")
 
