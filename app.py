@@ -24,7 +24,6 @@ model = artifacts['model']
 scaler = artifacts['scaler']
 model_columns = artifacts['model_columns']
 
-# 2. 🎨 Website Design
 st.set_page_config(page_title="Healthcare Insights", layout="centered")
 st.title("🏥 Pakistan Healthcare Insights")
 st.subheader("Interactive Patient Satisfaction Model (Accuracy: 83%)")
@@ -34,39 +33,38 @@ st.markdown("---")
 
 
 all_provinces = sorted(df_raw['Province'].unique().tolist())
-province = st.selectbox("🗺️ 1. Sabse Pehle Province Select Karein", all_provinces)
+province = st.selectbox("1. Select Province ", all_provinces)
 
 df_filtered_prov = df_raw[df_raw['Province'] == province]
 
 available_sectors = sorted(df_filtered_prov['Sector'].unique().tolist())
-sector = st.selectbox("🏢 2. Sector Select Karein", available_sectors)
+sector = st.selectbox(" 2. Select Sector ", available_sectors)
 
 df_filtered_sect = df_filtered_prov[df_filtered_prov['Sector'] == sector]
 
 available_types = sorted(df_filtered_sect['Hospital_Type'].unique().tolist())
-hospital_type = st.selectbox("🏥 3. Hospital Type Select Karein", available_types)
+hospital_type = st.selectbox(" 3. Select Hospital Type Select ", available_types)
 
 st.markdown("---")
 
-# 📥 Baqi Inputs (Numbers aur Emergency)
 col1, col2 = st.columns(2)
 
 with col1:
-    emergency_dept = st.selectbox("🚨 Emergency Department?", ['Yes', 'No'])
-    total_beds = st.number_input("🛏️ Total Beds", min_value=10, max_value=5000, value=100)
+    emergency_dept = st.selectbox(" Emergency Department?", ['Yes', 'No'])
+    total_beds = st.number_input(" Total Beds", min_value=10, max_value=5000, value=100)
 
 with col2:
-    total_doctors = st.number_input("👨‍⚕️ Total Doctors", min_value=2, max_value=500, value=20)
-    avg_cost = st.number_input("💰 Average Treatment Cost (PKR)", min_value=100, max_value=500000, value=5000)
+    total_doctors = st.number_input(" Total Doctors", min_value=2, max_value=500, value=20)
+    avg_cost = st.number_input("Average Treatment Cost (PKR)", min_value=100, max_value=500000, value=5000)
 
-waiting_time = st.number_input("⏳ Waiting Time (Minutes)", min_value=5, max_value=300, value=60)
+waiting_time = st.number_input(" Waiting Time (Minutes)", min_value=5, max_value=300, value=60)
 
 total_patients_est = total_beds * 2 if total_beds > 0 else 1
 doc_patient_ratio = total_doctors / total_patients_est
 
 st.markdown("---")
 
-if st.button("🚀 Predict Satisfaction"):
+if st.button("Predict Satisfaction"):
    
     input_data = pd.DataFrame([{
         'Total_Beds': total_beds,
